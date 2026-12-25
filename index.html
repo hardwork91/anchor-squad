@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anchor Squad alpha</title>
+<meta name="claude:search" content="Landing page for the alpha of Anchor Squad, a squad tactics game about mechs fighting zombies in a canyon, by MessyForge. Visitors play in the browser, download it for Windows, Mac or Linux, watch a long gameplay video, pick a mech to see its abilities in action, and send feedback by email. Dark dusk canyon look with gold buttons and full-width game footage.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drop your squad into a canyon full of zombies, kill the King and get out. Free alpha for your browser, Windows, Mac and Linux.">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" type="image/png" href="media/icon.png">
+<style>
+@font-face{font-family:Monkirta;src:url(fonts/monkirta.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Open Sans";src:url(fonts/opensans.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#17110f;--earth:#2a1c16;--gold:#ffb81f;--hi:#ffd84a;--ink:#17110a;--text:#f6efe6;--soft:#d2c3b6;--pad:max(4vw,20px);--cut:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3,.btn,.alpha,.who button{font-family:Monkirta,"Open Sans",sans-serif;font-weight:400}
+h2{font-size:clamp(30px,4.6vw,60px);line-height:1.05;margin:0;text-wrap:balance}
+h3{font-size:clamp(22px,2.3vw,32px);line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--hi)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+section{padding:clamp(52px,7vw,104px) var(--pad)}
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+
+/* buttons, cut like the game's */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:8px 22px;border:0;cursor:pointer;text-decoration:none;
+font-size:18px;color:var(--text);background:#2f2520ee;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:background .15s,transform .15s}
+.btn:hover{background:#4d3d34;transform:translateY(-2px)}
+.btn.gold{color:var(--ink);background:linear-gradient(#ffcf47,#f0a013)}
+.btn.gold:hover{background:linear-gradient(#ffe07a,#ffb52e)}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 4px #fff}
+.btn svg{width:22px;height:22px;flex:none}
+.alpha{display:inline-block;color:var(--ink);background:var(--gold);line-height:1;padding:.32em .8em .36em;clip-path:polygon(.45em 0,100% 0,calc(100% - .45em) 100%,0 100%);text-shadow:none;vertical-align:middle}
+
+header{position:absolute;inset:0 0 auto;z-index:1;display:flex;align-items:center;height:64px;padding-inline:var(--pad);text-shadow:0 2px 12px #000c}
+header .home{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-family:Monkirta,sans-serif;font-size:21px;white-space:nowrap}
+header .home img{height:44px;width:auto;filter:drop-shadow(0 2px 8px #000a)}
+
+.hero{position:relative;min-height:min(100svh,964px);padding-block:calc(64px + clamp(32px,6vh,72px)) 40px;display:flex;flex-direction:column;align-items:center;text-align:center;isolation:isolate;overflow:hidden}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 0;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#17110fb0,#17110f33 42%,transparent 62%,#17110f 100%)}
+.hero h1{display:flex;align-items:center;gap:.26em;font-size:clamp(38px,8vw,108px);line-height:1;margin:0;color:var(--gold);text-shadow:0 4px 0 #6b3a08,0 10px 40px #000a}
+.hero h1 svg{width:.95em;height:.95em;flex:none;filter:drop-shadow(0 4px 0 #6b3a08)}
+.hero .name{display:flex;align-items:center;gap:.26em;white-space:nowrap}
+.hero .alpha{font-size:.32em}
+.hero p{font-size:clamp(18px,1.9vw,23px);line-height:1.45;margin:22px 0 28px;max-width:34em;text-shadow:0 2px 12px #000c;text-wrap:balance}
+.hero .acts{margin-top:auto;display:flex;flex-direction:column;align-items:center}
+.hero .play{min-height:62px;font-size:22px;padding-inline:40px}
+.dl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.hero .tip{font-size:17px;margin:14px 0 0}
+.dl .os{width:24px;height:24px}
+.dl .get{width:18px;height:18px;opacity:.75}
+.hold{position:absolute;right:var(--pad);bottom:28px;width:44px;height:44px;border:0;background:#17110fb8;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.hold svg{width:18px;height:18px}
+
+.film{padding-top:clamp(28px,4vw,60px)}
+/* title, video and parts fit in the window together */
+.film>*{width:min(100%,max(560px,(100svh - 200px)*16/9));margin-inline:auto}
+.film h2{margin-bottom:clamp(14px,2vw,26px)}
+.frame{position:relative}
+.frame video{width:100%;aspect-ratio:16/9;background:#000}
+.go{position:absolute;inset:0;margin:auto;width:116px;height:116px;border:0;cursor:pointer;color:var(--ink);background:var(--gold);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);display:grid;place-items:center;transition:transform .15s}
+.go:hover{transform:scale(1.07);background:var(--hi)}
+.go svg{width:42px;height:42px;margin-left:6px}
+.on .go{display:none}
+.who button:focus-visible{outline-offset:-3px}
+
+/* the mechs: all of them, then the one that is chosen, fighting */
+.mechs{padding:0}
+.line{position:relative}
+.line img{width:100%;aspect-ratio:1920/860;object-fit:cover}
+.line::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),#0000 26%,#0000 74%,var(--earth))}
+.line h2{position:absolute;inset:0 0 auto;z-index:1;padding:clamp(8px,2vw,36px) var(--pad) 0;text-align:center;text-shadow:0 2px 18px #000}
+.who{background:var(--earth);padding:0 var(--pad) clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(230px,.42fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center}
+.names{display:grid;gap:8px}
+.who button{display:flex;align-items:center;gap:14px;width:100%;padding:6px 16px 6px 6px;border:0;background:#3a2820;color:var(--soft);font-size:24px;cursor:pointer;text-align:left;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.who button img{width:64px;height:64px;object-fit:cover;flex:none}
+.who button:hover{color:var(--text);background:#4d362b}
+.who [aria-pressed=true],.who [aria-pressed=true]:hover{background:var(--gold);color:var(--ink)}
+.who video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#120c0a}
+.wood{padding:26px var(--pad);text-align:center;color:var(--soft);text-wrap:balance}
+
+/* what a mission is like */
+.war{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.2vw,20px);padding-top:clamp(20px,3vw,40px)}
+.war figure{position:relative;margin:0;grid-column:span 5}
+.war .big{grid-column:span 7}
+.war .half{grid-column:span 6}
+.war video{width:100%;height:100%;min-height:clamp(230px,31vw,560px);max-height:640px;object-fit:cover}
+.war figcaption{position:absolute;inset:auto 0 0;padding:70px 26px 20px;background:linear-gradient(#0000,#120c0ae0);font:400 clamp(21px,2.2vw,32px)/1.1 Monkirta,sans-serif}
+
+.modes{background:var(--gold);color:var(--ink);clip-path:polygon(0 3vw,100% 0,100% calc(100% - 3vw),0 100%);padding-block:calc(3vw + clamp(30px,4vw,60px))}
+.modes h2{text-align:center;margin-bottom:clamp(18px,2.4vw,34px)}
+.modes div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,30px)}
+.modes video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.modes h3{margin-top:12px}
+
+.talk{text-align:center}
+.talk p{margin:14px 0 24px;font-size:19px;color:var(--soft);text-wrap:balance}
+.talk .btn{min-height:58px;font-size:20px;padding-inline:34px}
+.talk .mail{margin:16px 0 0;font-size:17px;color:var(--text);user-select:all}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;text-wrap:balance;padding:28px var(--pad) 56px;color:var(--soft);font-size:16px;background:var(--earth)}
+footer img{height:104px;width:auto}
+footer b{display:block;font:400 24px Monkirta,sans-serif;color:var(--text)}
+footer p{max-width:46ch}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer .godot{font:400 18px Monkirta,sans-serif}
+
+@media(max-width:760px){
+.hold{bottom:256px}
+:root{--cut:16px}
+.who{grid-template-columns:minmax(0,1fr)}
+.names{order:1;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.who button{flex-direction:column;gap:4px;padding:0 0 8px;font-size:clamp(12.5px,3.5vw,20px);text-align:center;clip-path:none}
+.who button img{width:100%;height:auto;aspect-ratio:1}
+.line h2{position:relative;padding-bottom:14px}
+.line img{aspect-ratio:16/9}
+.war figure,.war .big,.war .half{grid-column:1/-1}
+.modes div{grid-template-columns:minmax(0,1fr)}
+.go{width:80px;height:80px}.go svg{width:30px;height:30px}
+}
+@media(max-width:560px){
+.hero{min-height:max(734px,min(100svh,964px))}
+.hero>video{inset:auto 0 244px;height:max(170px,calc(100% - 544px));-webkit-mask-image:linear-gradient(#0000,#000 25%,#000 88%,#0000);mask-image:linear-gradient(#0000,#000 25%,#000 88%,#0000)}
+.hero h1{flex-direction:column;font-size:9.6vw}
+.hero .acts{width:100%}
+.hero .tip{font-size:16px}
+.hold{bottom:292px}
+.hero h1>svg{width:1.4em;height:1.4em}
+.hero .alpha{font-size:.41em}
+.hero .play{width:100%;font-size:20px;padding-inline:16px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.dl .btn{flex-wrap:wrap;font-size:16px;padding:12px 4px;gap:7px 6px}
+.dl .os{flex:0 0 100%;height:28px}
+.dl .get{width:15px;height:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.go{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-anchor" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.8V21M8 10h8M3.5 13.5c.6 4.5 4 7.5 8.5 7.5s7.900-3 8.500-7.500M2 16l1.500-3 2.800 1.800M22 16l-1.500-3-2.800 1.800"/></g>
+<path id="i-play" d="M5 2.500v19l16-9.500z" fill="currentColor"/>
+<path id="i-pause" d="M5 3h5v18H5zM14 3h5v18h-5z" fill="currentColor"/>
+<path id="i-down" d="M12 3v11M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="i-mail" d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<symbol id="o-windows" viewBox="0 0 32 32"><path d="m1 5.132 12.295-1.694v11.879H1zm0 21.736 12.295 1.695V16.83H1zm13.647 1.875L31 31V16.83H14.647zm0-25.486v12.06H31V1z" fill="currentColor"/></symbol>
+<symbol id="o-mac" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="currentColor"/></symbol>
+<symbol id="o-linux" viewBox="0 0 32 32"><path fill="#fff" d="M13 31h6s3 0 6-6c2.864-5.727-6-17-6-17h-6S3.775 18.55 7 25c3 6 6 6 6 6z"/><path fill="#333" d="M15.876 28.636c-.05.322-.116.637-.204.941-.142.496-.35.993-.659 1.416.32.02.649.023.985.007a9.1 9.1 0 0 0 .985-.007c-.309-.423-.516-.92-.659-1.416a7.666 7.666 0 0 1-.203-.94l-.123.003c-.04 0-.081-.003-.122-.004z"/><path fill="#f4bb37" d="M21.693 21.916c-.629.01-.934.633-1.497.7-.694.08-1.128-.722-2.11-.123-.98.6-1.826 7.473.45 8.409 2.274.935 6.506-4.545 6.23-5.662-.275-1.116-1.146-.853-1.582-1.399-.436-.545.003-1.41-.995-1.82a1.246 1.246 0 0 0-.496-.105zm-11.461 0a1.315 1.315 0 0 0-.421.105c-.998.41-.56 1.275-.995 1.82-.436.546-1.31.283-1.586 1.4-.275 1.116 3.956 6.596 6.232 5.66 2.275-.935 1.429-7.808.448-8.408-.981-.6-1.415.204-2.11.122-.584-.068-.888-.739-1.568-.7z"/><path fill="#333" stroke="#f4eee6" stroke-width="2.2" paint-order="stroke" d="M15.998.99c-2.934 0-4.657 1.79-4.982 4.204-.324 2.414.198 2.856-.614 5.328-.813 2.472-4.456 6.71-4.37 10.62.026 1.217.166 2.27.41 3.192.3-.496.743-.846 1.066-.995.253-.117.375-.173.432-.194.008-.062.04-.205.098-.485.08-.386.387-.99.91-1.386-.005-.12-.01-.239-.013-.363-.06-3.033 3.073-6.318 3.65-8.236.577-1.917.326-2.114.421-2.59.096-.477.463-1.032.992-1.475a.23.23 0 0 1 .15-.06c.482-.005.965 1.75 1.898 1.752.933 0 1.419-2.141 1.956-1.692.529.443.896.998.992 1.474.095.477-.156.674.42 2.591.578 1.918 3.708 5.203 3.648 8.236-.003.123-.008.24-.014.36.526.396.834 1.002.914 1.389.058.28.09.423.098.485.057.021.18.08.432.197.323.15.764.499 1.063.995.244-.922.387-1.976.414-3.195.085-3.91-3.562-8.148-4.374-10.62-.813-2.472-.287-2.914-.611-5.328C20.659 2.78 18.933.99 15.998.99z"/></symbol>
+</defs></svg>
+
+<!-- The game's address and the three downloads are written in each link: search for hardwork91.github.io to change them. -->
+<header>
+  <a class="home" href="#top"><img src="media/mf.png" alt="" width="37" height="44">MessyForge</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <video id="heroVideo" poster="media/hero.jpg" autoplay muted loop playsinline aria-label="The squad holds back a charge of zombies at dusk"><source src="media/hero_small.mp4" type="video/mp4" media="(max-width:900px)"><source src="media/hero.mp4" type="video/mp4"></video>
+  <h1><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-anchor"/></svg><span class="name">Anchor Squad <span class="alpha">Alpha 0.2.20</span></span></h1>
+  <p>Drop your squad into a canyon crawling with zombies. Kill the King and get out.</p>
+  <div class="acts">
+  <a class="btn gold play" href="https://hardwork91.github.io/anchor-squad/play/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Try it in your browser</a>
+  <div class="dl">
+    <a class="btn" href="https://hardwork91.github.io/anchor-squad/downloads/AnchorSquad-Windows.zip" aria-label="Download the alpha for Windows"><svg class="os" aria-hidden="true"><use href="#o-windows"/></svg>Windows<svg class="get" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn" href="https://hardwork91.github.io/anchor-squad/downloads/AnchorSquad-Mac.zip" aria-label="Download the alpha for Mac"><svg class="os" aria-hidden="true"><use href="#o-mac"/></svg>Mac<svg class="get" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <a class="btn" href="https://hardwork91.github.io/anchor-squad/downloads/AnchorSquad-Linux.zip" aria-label="Download the alpha for Linux"><svg class="os" aria-hidden="true"><use href="#o-linux"/></svg>Linux<svg class="get" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div>
+  <p class="tip">For the best graphics and performance, download the game.</p>
+  </div>
+  <button class="hold" id="hold" type="button" aria-label="Pause the moving pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+</section>
+
+<section class="film" id="gameplay">
+  <h2>Watch the gameplay</h2>
+  <div class="frame" id="frame">
+    <video class="cut" id="film" poster="media/gameplay.jpg" preload="none" playsinline><source src="media/gameplay.webm" type='video/webm; codecs="av01.0.08M.10, opus"'><source src="media/gameplay.mp4" type="video/mp4"></video>
+    <button class="go" id="go" type="button" aria-label="Play the gameplay video"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+  </div>
+</section>
+
+<section class="mechs" id="mechs">
+  <div class="line">
+    <h2>Mechs with different roles, attacks and abilities</h2>
+    <img src="media/lineup.jpg" alt="Grizzly, Tempest, Bastion, Hornet and Aegis standing side by side in front of the dropship">
+  </div>
+  <div class="who">
+    <div class="names" id="names" role="group" aria-label="Choose a mech"></div>
+    <video class="cut loop" id="mechVideo" muted loop playsinline preload="none"></video>
+  </div>
+  <p class="wood">For now, the robots are inspired by World War Robot, the universe created by Australian artist Ashley Wood. After the alpha, our own original models will replace them.</p>
+</section>
+
+<section class="war">
+  <figure class="cut"><video class="loop" src="media/nest.mp4" poster="media/nest.jpg" muted loop playsinline preload="none"></video><figcaption>Destroy the nests</figcaption></figure>
+  <figure class="big cut"><video class="loop" src="media/shop.mp4" poster="media/shop.jpg" muted loop playsinline preload="none"></video><figcaption>Upgrade and repair</figcaption></figure>
+  <figure class="big cut"><video class="loop" src="media/drop.mp4" poster="media/drop.jpg" muted loop playsinline preload="none"></video><figcaption>Call in a new mech</figcaption></figure>
+  <figure class="cut"><video class="loop" src="media/queen.mp4" poster="media/queen.jpg" muted loop playsinline preload="none"></video><figcaption>Kill the King</figcaption></figure>
+  <figure class="half cut"><video class="loop" src="media/flare.mp4" poster="media/flare.jpg" muted loop playsinline preload="none"></video><figcaption>Light up the dark with a flare</figcaption></figure>
+  <figure class="half cut"><video class="loop" src="media/strike.mp4" poster="media/strike.jpg" muted loop playsinline preload="none"></video><figcaption>Call in an air strike</figcaption></figure>
+</section>
+
+<section class="modes">
+  <h2>Go in alone, or bring a friend</h2>
+  <div>
+    <article><video class="cut loop" src="media/coop.mp4" poster="media/coop.jpg" muted loop playsinline preload="none"></video><h3>Co-op: fight side by side</h3></article>
+    <article><video class="cut loop" src="media/versus.mp4" poster="media/versus.jpg" muted loop playsinline preload="none"></video><h3>1:1: squad against squad</h3></article>
+  </div>
+</section>
+
+<section class="talk" id="feedback">
+  <h2>Tell us what you think</h2>
+  <p>Found a bug, or have an idea? Your feedback shapes the alpha.</p>
+  <a class="btn gold" href="mailto:messyforge@gmail.com?subject=Anchor%20Squad%20alpha%20feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>Send feedback</a>
+  <p class="mail">messyforge@gmail.com</p>
+</section>
+</main>
+
+<footer>
+  <img src="media/mf.png" alt="" width="86" height="104"><p><b>MessyForge</b>Anchor Squad is an alpha and still changing.</p>
+  <a class="godot" href="https://godotengine.org/">Made with Godot Engine</a>
+  <p>On a Mac, allow the game the first time in System Settings, under Privacy &amp; Security.</p>
+  <a href="privacy.html">Privacy policy</a>
+</footer>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+
+// the short silent clips play only while they are on screen; the button stops them all
+let still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hero = $('heroVideo'), clips = [hero, ...document.querySelectorAll('.loop')], seen = new Set();
+const eye = new IntersectionObserver(list => {
+  for (const e of list) {
+    if (e.isIntersecting) { seen.add(e.target); if (!still) play(e.target); }
+    else { seen.delete(e.target); e.target.pause(); }
+  }
+}, {threshold: .15});
+const look = () => {
+  $('hold').querySelector('use').setAttribute('href', still ? '#i-play' : '#i-pause');
+  $('hold').setAttribute('aria-label', (still ? 'Play' : 'Pause') + ' the moving pictures');
+};
+if (still) { hero.autoplay = false; hero.pause(); }
+look();
+$('hold').onclick = () => { still = !still; look(); seen.forEach(v => still ? v.pause() : play(v)); };
+
+// the mechs
+const MECHS = [['gunner', 'Grizzly'], ['tormenta', 'Tempest'], ['bastion', 'Bastion'], ['rocket', 'Hornet'], ['egida', 'Aegis']];
+const mv = $('mechVideo');
+const choose = i => {
+  const [k, name] = MECHS[i];
+  [...$('names').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  mv.poster = `media/mech_${k}.jpg`; mv.src = `media/mech_${k}.mp4`; mv.setAttribute('aria-label', name + ' using its abilities');
+  if (seen.has(mv) && !still) play(mv);
+};
+$('names').innerHTML = MECHS.map(([k, name]) => `<button type="button"><img src="media/face_${k}.jpg" alt="" width="64" height="64">${name}</button>`).join('');
+[...$('names').children].forEach((b, i) => b.onclick = () => choose(i));
+choose(0);
+clips.forEach(v => eye.observe(v));
+
+// the gameplay
+const film = $('film');
+$('go').onclick = () => { $('frame').classList.add('on'); film.controls = true; play(film); film.focus(); };
+}
+</script>
+</body>
+</html>
