@@ -1,0 +1,246 @@
+{
+	"name": "Balance, December 27, crowds of small zombies",
+	"_help": [
+		"Balance values of Anchor Squad. The game reads this file when the squad picker opens; they count from the next mission on.",
+		"Change a number and save. A value that is not here, or that makes no sense, keeps the one built into the game.",
+		"\"name\" is shown in the game's Settings, so you can tell which values are being used.",
+		"all_enemies and all_mechs multiply everything of their side: 0.5 is half, 1 is no change, 2 is double.",
+		"Enemies: rast = basic zombie, spit = zombie that spits, brute = Brute, burr = Burrower, mort = Bloater, boom = Exploder, queen = the King, the boss.",
+		"hp = health, dmg = damage per hit, cd = seconds between hits. Mechs start at a fraction of their hp and dmg (rules: hp0, dmg0).",
+		"Each mech picks its weapon (light or heavy) on its own; the player only sets how it behaves, aggressive or defensive, and that decides its speed and armor.",
+		"abilities: cost = parts to unlock it, cd = seconds until it can be used again, dur = seconds it lasts, power = its main number (0.3 is 30%, or a damage, or seconds), on = 1 in the game, 0 out of it.",
+		"xp = experience it gives in the campaign. ranks: what an ability has from that rank on, instead of its first numbers (campaign).",
+		"weapon_types (campaign): what each one multiplies in the light and the heavy weapon of its mech, 1 is no change; power = its main number.",
+		"drops: [chance from 0 to 1, fewest pieces, most pieces, biomass in each piece]. Waves: lists of [enemy, how many]."
+	],
+	"all_enemies": {"damage": 1, "health": 1, "speed": 1},
+	"all_mechs": {"damage": 1, "health": 1, "speed": 1},
+	"enemies": {
+		"rast": {"hp": 20, "dmg": 3, "speed": 62, "cd": 0.7, "xp": 0.5},
+		"spit": {"hp": 85, "dmg": 14.5, "speed": 50, "cd": 1.8, "range": 250, "xp": 2},
+		"brute": {"hp": 240, "dmg": 37, "speed": 50, "cd": 1.4, "xp": 6},
+		"queen": {"hp": 25000, "dmg": 36, "speed": 40, "cd": 2.4, "range": 330, "xp": 60},
+		"burr": {"hp": 140, "dmg": 37, "speed": 150, "cd": 1, "xp": 3},
+		"mort": {"hp": 120, "dmg": 0, "speed": 40, "cd": 3.2, "range": 420, "xp": 3},
+		"boom": {"hp": 60, "dmg": 40, "speed": 55, "cd": 1, "xp": 2}
+	},
+	"mechs": {
+		"anvil": {"_name": "Anvil", "hp": 640,
+			"aggressive": {"speed": 90, "armor": 0.25},
+			"defensive": {"speed": 76, "armor": 0.4},
+			"light": {"dmg": 12, "cd": 0.75, "range": 190, "mag": 8, "reload": 2.4, "pellets": 6, "spread": 0.2},
+			"heavy": {"dmg": 45, "cd": 2.6, "range": 62}},
+		"patch": {"_name": "Patch", "hp": 340,
+			"aggressive": {"speed": 115, "armor": 0.15},
+			"defensive": {"speed": 98, "armor": 0.3},
+			"light": {"dmg": 16, "heal": 18, "cd": 0.4, "range": 230},
+			"heavy": {"dmg": 60, "heal": 40, "cd": 6, "range": 150}},
+		"ember": {"_name": "Ember", "hp": 360,
+			"aggressive": {"speed": 130, "armor": 0.15},
+			"defensive": {"speed": 111, "armor": 0.3},
+			"light": {"dmg": 7, "cd": 0.1, "range": 165},
+			"heavy": {"dmg": 7, "cd": 0.12, "range": 95}},
+		"grizzly": {"_name": "Grizzly", "hp": 460,
+			"aggressive": {"speed": 105, "armor": 0.2},
+			"defensive": {"speed": 89, "armor": 0.35},
+			"light": {"dmg": 12, "cd": 0.08, "range": 260, "spread": 0.12},
+			"heavy": {"dmg": 12, "cd": 0.055, "range": 260, "spread": 0.06}},
+		"thunder": {"_name": "Thunder", "hp": 280,
+			"aggressive": {"speed": 122, "armor": 0.1},
+			"defensive": {"speed": 104, "armor": 0.2},
+			"light": {"dmg": 27, "cd": 0.22, "range": 290, "mag": 4, "reload": 1.4, "splash": 42},
+			"heavy": {"dmg": 13, "cd": 0.3, "range": 500, "min": 100, "mag": 4, "reload": 1.8, "splash": 42}},
+		"longshot": {"_name": "Longshot", "hp": 240,
+			"aggressive": {"speed": 108, "armor": 0.05},
+			"defensive": {"speed": 92, "armor": 0.15},
+			"light": {"dmg": 130, "cd": 1.6, "range": 420},
+			"heavy": {"dmg": 160, "cd": 7, "range": 500}}
+	},
+	"abilities": {
+		"grizzly": {
+			"frenzy": {"_name": "Frenzy", "cost": 150, "cd": 1, "power": 0.1, "on": 1},
+			"cool": {"_name": "Supercooling", "cost": 120, "cd": 22, "dur": 6, "power": 1.75, "on": 1},
+			"he": {"_name": "Explosive Rounds", "cost": 150, "cd": 26, "dur": 8, "power": 5.5, "on": 1},
+			"sentry": {"_name": "Sentry Gun", "cost": 150, "cd": 32, "power": 10, "on": 1},
+			"pin": {"_name": "Suppressing Fire", "cost": 90, "cd": 22, "dur": 8, "power": 0.7, "on": 1},
+			"cry": {"_name": "War Cry", "cost": 120, "cd": 28, "dur": 8, "power": 0.4, "on": 1}
+		},
+		"anvil": {
+			"payback": {"_name": "Payback", "cost": 150, "cd": 10, "power": 1.6, "on": 1},
+			"taunt": {"_name": "Provoke", "cost": 120, "cd": 28, "dur": 7, "power": 0.5, "on": 1},
+			"charge": {"_name": "Shield Charge", "cost": 90, "cd": 16, "power": 70, "on": 1},
+			"stagger": {"_name": "Stunning Blow", "cost": 90, "cd": 9, "power": 2.5, "on": 1},
+			"wall": {"_name": "Steel Wall", "cost": 150, "cd": 30, "dur": 8, "power": 170, "on": 1},
+			"loader": {"_name": "Quick Loader", "cost": 120, "cd": 26, "dur": 8, "power": 1, "on": 1}
+		},
+		"thunder": {
+			"finale": {"_name": "Grand Finale", "cost": 150, "cd": 32, "dur": 5, "power": 0.07, "on": 1},
+			"decoy": {"_name": "Fairground Flare", "cost": 120, "cd": 26, "power": 130, "on": 1},
+			"boost": {"_name": "Jet Boost", "cost": 90, "cd": 20, "dur": 5, "power": 0.7, "on": 1},
+			"shock": {"_name": "Shock Rocket", "cost": 90, "cd": 26, "power": 4, "on": 1},
+			"laser": {"_name": "Target Laser", "cost": 150, "cd": 24, "dur": 8, "power": 0.55, "on": 1},
+			"buster": {"_name": "Bunker Buster", "cost": 120, "cd": 28, "power": 14, "on": 1}
+		},
+		"ember": {
+			"contagion": {"_name": "Contagion", "cost": 150, "cd": 1, "power": 5, "on": 1},
+			"firebomb": {"_name": "Fire Grenades", "cost": 120, "cd": 22, "power": 6, "on": 1},
+			"napalm": {"_name": "Napalm", "cost": 120, "cd": 20, "dur": 8, "power": 4, "on": 1},
+			"blue": {"_name": "Blue Flame", "cost": 120, "cd": 26, "dur": 8, "power": 1, "on": 1},
+			"combust": {"_name": "Combustion", "cost": 120, "cd": 20, "power": 75, "on": 1},
+			"siphon": {"_name": "Heat Siphon", "cost": 120, "cd": 30, "dur": 8, "power": 0.022, "on": 1},
+			"heat": {"_name": "Heat Shield", "cost": 120, "cd": 26, "dur": 8, "power": 0.4, "on": 1},
+			"backdraft": {"_name": "Backdraft", "cost": 120, "cd": 22, "power": 80, "on": 1}
+		},
+		"patch": {
+			"defib": {"_name": "Defibrillator", "cost": 150, "cd": 45, "power": 0.8, "on": 1},
+			"surge": {"_name": "Weld Overload", "cost": 120, "cd": 20, "power": 60, "on": 1},
+			"beacon": {"_name": "Repair Beacon", "cost": 120, "cd": 32, "power": 0.035, "on": 1},
+			"drone": {"_name": "Repair Drone", "cost": 150, "cd": 32, "power": 0.05, "on": 1},
+			"shield": {"_name": "Overshield", "cost": 90, "cd": 28, "dur": 10, "power": 0.4, "on": 1},
+			"hull": {"_name": "Field Repairs", "cost": 150, "cd": 36, "dur": 8, "power": 0.3, "on": 1},
+			"rivets": {"_name": "Hot Rivets", "cost": 120, "cd": 24, "dur": 8, "power": 2, "on": 1},
+			"tesla": {"_name": "Tesla Coil", "cost": 150, "cd": 32, "power": 22, "on": 1}
+		},
+		"longshot": {
+			"mercy": {"_name": "Mercy Shot", "cost": 150, "cd": 4, "power": 0.4, "on": 1},
+			"hunt": {"_name": "Big Game", "cost": 150, "cd": 24, "power": 4, "on": 1},
+			"stalk": {"_name": "Lie in Wait", "cost": 120, "cd": 6, "power": 0.8, "on": 1},
+			"trap": {"_name": "Bear Trap", "cost": 90, "cd": 16, "power": 6, "on": 1},
+			"scope": {"_name": "Hunter's Eye", "cost": 90, "cd": 24, "dur": 9, "power": 0.3, "on": 1},
+			"bounce": {"_name": "Ricochet", "cost": 120, "cd": 20, "dur": 10, "power": 0.7, "on": 1}
+		}
+	},
+	"ranks": {
+		"grizzly": {
+			"cool": {"2": {"dur": 8}, "3": {"cd": 18, "dur": 10}},
+			"he": {"2": {"power": 8}},
+			"pin": {"2": {"dur": 11, "power": 0.8}},
+			"cry": {"2": {"power": 0.55}, "3": {"dur": 10, "power": 0.7}},
+			"sentry": {"2": {"power": 16}}
+		},
+		"anvil": {
+			"charge": {"2": {"cd": 12, "power": 110}},
+			"payback": {"2": {"power": 2.1}, "3": {"power": 2.7}},
+			"stagger": {"2": {"cd": 7, "power": 3.5}},
+			"taunt": {"2": {"dur": 9, "power": 0.65}},
+			"wall": {"2": {"dur": 10, "power": 210}, "3": {"cd": 24, "dur": 12, "power": 250}}
+		},
+		"thunder": {
+			"laser": {"2": {"dur": 10, "power": 0.8}},
+			"buster": {"2": {"cd": 24, "power": 20}},
+			"finale": {"2": {"dur": 6.5}, "3": {"dur": 8}},
+			"decoy": {"2": {"power": 220}},
+			"shock": {"2": {"power": 5}, "3": {"cd": 20, "power": 6}}
+		},
+		"longshot": {
+			"bounce": {"2": {"power": 0.85}, "3": {"dur": 13, "power": 1}},
+			"mercy": {"2": {"power": 0.55}},
+			"hunt": {"2": {"power": 6}},
+			"trap": {"2": {"cd": 13, "power": 8}, "3": {"cd": 10, "power": 10}},
+			"stalk": {"2": {"power": 1.3}}
+		},
+		"patch": {
+			"surge": {"2": {"power": 90}, "3": {"cd": 16, "power": 120}},
+			"rivets": {"2": {"dur": 11, "power": 2.5}},
+			"tesla": {"2": {"power": 34}},
+			"shield": {"2": {"power": 0.6}},
+			"drone": {"2": {"power": 0.075}},
+			"defib": {"2": {"cd": 32, "power": 1}}
+		},
+		"ember": {
+			"firebomb": {"2": {"power": 9}},
+			"combust": {"2": {"power": 105}, "3": {"cd": 16, "power": 140}},
+			"heat": {"2": {"dur": 10, "power": 0.55}},
+			"backdraft": {"2": {"cd": 18, "power": 130}},
+			"siphon": {"2": {"power": 0.03}, "3": {"dur": 10, "power": 0.04}}
+		}
+	},
+	"weapon_types": {
+		"grizzly": {
+			"tracer": {"_name": "Tracer Rounds", "power": 0.2, "light": {"dmg": 0.9, "range": 1.15, "spread": 0.6}, "heavy": {"dmg": 0.9, "range": 1.15}},
+			"toxic": {"_name": "Toxic Rounds", "power": 0.25, "light": {"dmg": 0.85}, "heavy": {"dmg": 0.85}}
+		},
+		"anvil": {
+			"slug": {"_name": "Heavy Slugs", "power": 1, "light": {"dmg": 4.6, "cd": 1.15, "range": 1.35, "spread": 0.1}, "heavy": {}},
+			"dragon": {"_name": "Dragon's Breath", "power": 1, "light": {"dmg": 0.85, "range": 0.95}, "heavy": {}}
+		},
+		"thunder": {
+			"warhead": {"_name": "Heavy Warheads", "power": 1, "light": {"dmg": 1.5, "cd": 1.6, "mag": 0.5, "splash": 1.35}, "heavy": {"dmg": 1.7, "cd": 1.6, "mag": 0.5, "splash": 1.3}},
+			"inferno": {"_name": "Incendiary Rockets", "power": 3, "light": {"dmg": 0.8}, "heavy": {"dmg": 0.8}}
+		},
+		"longshot": {
+			"semi": {"_name": "Semi-automatic", "power": 1, "light": {"dmg": 0.62, "cd": 0.42, "range": 0.92}, "heavy": {"dmg": 0.8, "cd": 0.8}},
+			"blast": {"_name": "Explosive Bullet", "power": 0.5, "light": {"dmg": 0.8, "cd": 1.1}, "heavy": {}}
+		},
+		"patch": {
+			"nails": {"_name": "Nail Burst", "power": 1, "light": {"dmg": 0.42, "cd": 1.15, "range": 0.85}, "heavy": {}},
+			"arc": {"_name": "Arc Rivets", "power": 0.6, "light": {"dmg": 0.9}, "heavy": {}}
+		},
+		"ember": {
+			"bluejet": {"_name": "Blue Flame", "power": 1, "light": {"dmg": 1.6, "range": 1.2}, "heavy": {}},
+			"gel": {"_name": "Napalm", "power": 4, "light": {"dmg": 0.8}, "heavy": {"dmg": 0.85}}
+		}
+	},
+	"drops": {
+		"nest": [1, 5, 6, 2],
+		"rast": [0.3, 1, 1, 1],
+		"spit": [0.75, 1, 2, 1],
+		"brute": [1, 2, 3, 2],
+		"queen": [1, 12, 12, 2],
+		"burr": [0.7, 1, 3, 1],
+		"mort": [0.9, 2, 4, 1],
+		"boom": [0.75, 1, 2, 1]
+	},
+	"nest_waves": {
+		"Rust Canyon": [[["rast", 18]], [["rast", 16], ["spit", 2], ["boom", 1]]],
+		"The Quarry": [[["rast", 18], ["spit", 3]], [["brute", 1], ["rast", 17], ["boom", 1]]],
+		"Slag Pit": [[["spit", 4], ["rast", 18], ["burr", 1]], [["brute", 2], ["rast", 20], ["boom", 3]]],
+		"East Nest": [[["rast", 32], ["mort", 1]], [["brute", 2], ["spit", 5], ["burr", 1], ["rast", 14]], [["rast", 26], ["spit", 4], ["mort", 1], ["boom", 3]]],
+		"Split Crater": [[["brute", 3], ["rast", 22], ["burr", 2]], [["spit", 7], ["rast", 26], ["mort", 1], ["boom", 4]]],
+		"Hive Gate": [[["rast", 38], ["spit", 5], ["mort", 2]], [["brute", 3], ["spit", 5], ["rast", 22], ["burr", 2], ["boom", 4]]]
+	},
+	"queen_waves": [[["rast", 20]], [["brute", 2], ["spit", 5], ["rast", 12]]],
+	"extraction_wave": [["rast", 14], ["spit", 2], ["burr", 1]],
+	"rules": {
+		"_1": "mechs",
+		"walk": 1, "run": 1.45, "momentum": 0.2, "momentum_t": 1, "suppress": 0.3, "suppress_t": 1, "rkt_home": 5, "sta_spin": 2.25, "sta_heat": 1.3, "flame_ground_t": 0.55, "flame_ground_life": 2.2, "ab_radius": 220,
+		"_2": "aggressive and defensive mechs, and how long they keep a weapon",
+		"agg_chase": 450, "def_chase": 180, "def_gap": 120, "def_zone": 240, "arm_hold": 1,
+		"_3": "falling back",
+		"agg_flee": 0.25, "def_flee": 0.45, "flee_ok": 0.6, "flee_rest": 5, "flee_more": 0.12, "hit_t": 5,
+		"_4": "Patch: weld_r = how close it has to be to repair, weld_turn = seconds with each one when several need it",
+		"weld_r": 76, "weld_turn": 2,
+		"_5": "a mech repairs itself after regen_delay seconds without being hit or shooting: this part of its health each second",
+		"regen_delay": 5, "regen_rate": 0.012,
+		"_6": "downed and lost mechs",
+		"down_t": 40, "repair_t": 10, "revive_hp": 0.5, "wreck_fire": 20, "call_wait": 22.5, "call_cost": 50, "call_lv": 20,
+		"_7": "upgrades: a mech has hp0 + hp_up x rank of its hp, the same with dmg",
+		"hp0": 0.78, "hp_up": 0.13, "dmg0": 0.4, "dmg_up": 0.12, "rof_up": 1.2, "rof_half": 6, "spd_up": 0.6, "spd_half": 4,
+		"_8": "money: price of a rank = cost0 + cost1 x rank + cost2 x rank x rank; biomass = parts paid for each one",
+		"biomass": 7, "cost0": 80, "cost1": 100, "cost2": 45, "fix_cost": 15, "loot_pickup": 56, "loot_life": 75, "hive_loot_mul": 2,
+		"_9": "campaign: experience for the first level, what each level adds to the next one, last level; update and attribute points in each level; points a branch needs before its last ability; parts it costs to start a mech over",
+		"lv_xp0": 20, "lv_xp1": 22, "lv_max": 20, "talent_pts": 1, "attr_pts": 2, "deep_pts": 3, "respec": 400,
+		"_10": "flare and air strike: price in parts, seconds until the next one, radius; flare_t = seconds it takes to come down; bombs, seconds it goes on, damage and reach of each bomb, seconds until the ship is there",
+		"flare_cost": 50, "flare_cd": 6, "flare_r": 480, "flare_t": 9, "strike_cost": 150, "strike_cd": 40, "strike_r": 280, "strike_n": 90, "strike_time": 7, "strike_dmg": 75, "strike_blast": 95, "strike_wait": 2.4,
+		"_11": "nests",
+		"nest_count": 8, "hive_hp": 900, "hive_hp_tier": 250, "hive_heal": 0.01, "calm_t": 5, "wake_r": 1.5, "wave_thr": 0.3, "wave_gap": 2.5, "loop_gap": 4.5, "loop_gap_step": 0.5, "loop_gap_min": 2, "enrage_brutes": 1, "enrage_max": 4,
+		"_12": "how far enemies chase",
+		"leash": 560, "leash_calm": 0.82, "riled_far": 1.2, "riled": 6, "turn_back": 0.5, "home_heal": 0.3,
+		"_13": "Burrower and Bloater",
+		"burr_tele": 1, "burr_r": 70, "burr_up": 3, "burr_melee": 12, "acid_r": 46, "acid_life": 5, "acid_dps": 8,
+		"_14": "Longshot: how close a zombie notices it lying in wait, how far a bullet that ricochets can jump",
+		"stalk_r": 90, "hop_r": 170,
+		"_15": "Anvil's Payback: the most that its shield keeps of the blows it takes, and with how much it already lets it out",
+		"payback_max": 160, "payback_min": 60,
+		"_16": "small zombie: how many times faster it runs once it has seen a mech",
+		"rast_run": 2,
+		"_17": "Exploder: how close it sees a mech, seconds it screams, how many times faster it runs, seconds until it bursts by itself, reach",
+		"boom_see": 440, "boom_scream": 1.1, "boom_run": 2.8, "boom_fuse": 5, "boom_r": 95,
+		"_18": "The King: q2 and q3 are the parts of his health at which he changes; q_call = seconds between his calls, q_call_n = zombies in each",
+		"q2": 0.6, "q3": 0.25, "q_tele": 1.5, "q_slam_r": 110, "q_slam": 60, "q_burrow_cd": 9, "q_call": 12, "q_call_n": 7,
+		"_19": "threat level: how much more of each per level",
+		"thr_hp": 0.55, "thr_dmg": 0.15, "thr_wave": 0.2, "thr_price": 0.1, "thr_burr": 2, "thr_mort": 4,
+		"_20": "extraction, co-op and 1:1; vs_heal = the part of its repairs that Patch keeps in 1:1",
+		"ext_hold": 30, "ext_wave_gap": 8, "coop_wave": 1.85, "coop_hp": 2.7, "vs_dmg": 0.6, "vs_heal": 0.3, "vs_bug_hp": 0.75, "vs_bug_dmg": 0.28, "vs_nest_back": 60, "post_dmg": 6, "post_r": 270
+	}
+}
